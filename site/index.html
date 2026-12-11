@@ -343,8 +343,8 @@ img { max-width: 100%; display: block; }
 @media (max-width: 560px) { .flow { grid-template-columns: minmax(0, 1fr); } .flow li + li { border-left: 0; padding-left: 0; } .flow li + li::before { left: 0; } }
 
 /* ============ editions ============ */
-.eds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-@media (max-width: 860px) { .eds { grid-template-columns: 1fr; } }
+.eds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1100px) { .eds { grid-template-columns: 1fr; } }
 .ed { padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px; }
 .ed .k { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ice-4); }
 .ed h3 { font-size: 30px; font-weight: 800; }
@@ -449,7 +449,7 @@ footer { border-top: 1px solid var(--line); padding-block: 40px calc(40px + env(
     </div>
     <div class="hero-meta">
       <span>Free and open source</span>
-      <span>Soon on GitHub</span>
+      <span>Code on GitHub after the holidays</span>
       <span>Contributions welcome</span>
     </div>
     <div class="hero-shot">
@@ -685,7 +685,7 @@ footer { border-top: 1px solid var(--line); padding-block: 40px calc(40px + env(
         <span class="ticks" aria-hidden="true"></span>
         <span class="k">Community edition</span>
         <h3>Everything, for free</h3>
-        <div class="price">Free<small>open source under GPL-3.0</small></div>
+        <div class="price">Free<small>open source under GPL&#8209;3.0</small></div>
         <ul>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>The complete engine: cockpit, orchestrator, graph, verifier and sandboxes</li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Every model source, every rule and every gate</li>
@@ -693,7 +693,19 @@ footer { border-top: 1px solid var(--line); padding-block: 40px calc(40px + env(
         </ul>
         <div class="cta"><a class="btn" href="#download"><span class="btn-main">Download Masscode</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       </article>
-      <article class="glass ed feature rv" style="--d:100ms">
+      <article class="glass ed rv" style="--d:60ms">
+        <span class="ticks" aria-hidden="true"></span>
+        <span class="k">Managed edition for teams</span>
+        <h3>The same engine, run for you</h3>
+        <div class="price">Soon<small>after the holidays</small></div>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>The same engine, rules and gates as the community edition, hosted and operated by the Masscode team</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>One place for a team's projects, review queues and cost caps</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Nothing to install: no Docker to run and no stack to keep up to date</li>
+        </ul>
+        <div class="cta"><button class="btn" type="button" data-soon="managed"><span class="btn-main">Managed version coming soon</span></button></div>
+      </article>
+      <article class="glass ed feature rv" style="--d:120ms">
         <span class="ticks" aria-hidden="true"></span>
         <span class="k">On GitHub</span>
         <h3>Star it, then help build it</h3>
@@ -798,6 +810,10 @@ footer { border-top: 1px solid var(--line); padding-block: 40px calc(40px + env(
       if (LINKS[os]) return go(LINKS[os]);
       say((os === "mac" ? "The macOS" : "The Windows") + " installer is coming soon. It will be published with the first public release, and this button will start the download from then on.");
     });
+  });
+
+  document.querySelectorAll("[data-soon]").forEach(function (b) {
+    b.addEventListener("click", function () { say("The managed version for teams is coming after the holidays, together with the code on GitHub."); });
   });
 
   /* liquid lens under a set of buttons or links */
