@@ -439,7 +439,7 @@ footer { border-top: 1px solid var(--line); padding-block: 36px calc(36px + env(
   <div class="wrap">
     <div class="trio">
       <div class="rv"><span class="n">Facts</span><h3>Every line is a statement.</h3><p>A subject, a relationship and an object, written in plain YAML and turned into standard RDF. Each one is true or false on its own, and each one knows who wrote it.</p></div>
-      <div class="rv" style="--d:80ms"><span class="n">A closed vocabulary</span><h3>Nothing is invented.</h3><p>A small owned core, versioned like software and approved by a person. A key the vocabulary does not know is an error, and a new term enters as proposed until someone approves it.</p></div>
+      <div class="rv" style="--d:80ms"><span class="n">A closed vocabulary</span><h3>Nothing is invented.</h3><p>A small owned core, versioned like software with a changelog for every release, and approved by a person. A key the vocabulary does not know is an error, and a new term enters as proposed until someone approves it.</p></div>
       <div class="rv" style="--d:160ms"><span class="n">Checked by programs</span><h3>No model decides.</h3><p>A verifier derives what follows and checks every rule. The verdict is pass, fail or unknown, and unknown is never counted as a pass.</p></div>
     </div>
   </div>
@@ -479,6 +479,7 @@ footer { border-top: 1px solid var(--line); padding-block: 36px calc(36px + env(
           <li><code>imports</code><span>Imports observed in the code must match the connections the architecture allows.</span></li>
           <li><code>MG-04</code><span>A criterion marked done needs a passing test execution on the commit.</span></li>
           <li><code>MG-13</code><span>Merged work carries an evidence bundle a named person approved.</span></li>
+          <li><code>MG-44</code><span>Delivered code declares every class, function or route the task promised to the tasks after it, or a program names the task that broke the promise.</span></li>
         </ul>
       </article>
     </div>
@@ -510,7 +511,7 @@ footer { border-top: 1px solid var(--line); padding-block: 36px calc(36px + env(
     <div class="sec-head rv">
       <span class="eyebrow">Built on open standards</span>
       <h2>A small owned core, a thin link to standards.</h2>
-      <p class="lede">Masscode owns fewer than forty classes. Everything else comes from standards that other people maintain and auditors already recognise. Each Masscode class is declared a special case of a standard class, never its equivalent, so tools that only know the standard still read the graph and no other standard's mistakes are imported.</p>
+      <p class="lede">Masscode owns 58 classes. Everything else comes from standards that other people maintain and auditors already recognise, and each release of the vocabulary carries pinned copies of the parts it borrows, with a thin bridge to ArchiMate for architecture elements. Each Masscode class is declared a special case of a standard class, never its equivalent, so tools that only know the standard still read the graph and no other standard's mistakes are imported.</p>
     </div>
     <div class="stds rv">
       <div><small>W3C</small><b>RDF and RDFS</b><p>The statement, types and labels.</p></div>
@@ -759,6 +760,5 @@ navSpy();
 MCX.reveal();
 })();
 </script>
-
 </body>
 </html>
